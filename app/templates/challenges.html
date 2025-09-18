@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-white mb-4">Challenges</h1>
+    <p class="text-gray-300">Solve challenges to earn points and climb the leaderboard!</p>
+</div>
+
+{% for category, challenges in challenges_by_category.items() %}
+<div class="mb-8">
+    <div class="flex items-center mb-4">
+        <div class="w-4 h-4 rounded-full mr-3" style="background-color: {{ category.color }}"></div>
+        <h2 class="text-2xl font-bold text-white">{{ category.name }}</h2>
+        <span class="ml-2 text-gray-400">({{ challenges|length }} challenges)</span>
+    </div>
+    
+    {% if category.description %}
+    <p class="text-gray-300 mb-4">{{ category.description }}</p>
+    {% endif %}
+    
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for challenge in challenges %}
+        <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 hover:border-gray-600 transition-colors">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-xl font-semibold text-white">{{ challenge.name }}</h3>
+                {% if challenge.solved_by_user %}
+                    <span class="bg-green-600 text-white px-2 py-1 rounded text-xs">✓ Solved</span>
+                {% else %}
+                    <span class="bg-primary-600 text-white px-2 py-1 rounded text-xs">{{ challenge.current_points }} pts</span>
+                {% endif %}
+            </div>
+            
+            <p class="text-gray-300 mb-4 line-clamp-3">{{ challenge.description[:100] }}{% if challenge.description|length > 100 %}...{% endif %}</p>
+            
+            <div class="flex justify-between items-center text-sm text-gray-400 mb-4">
+                <span>{{ challenge.solve_count }} solves</span>
+                {% if challenge.file_path %}
+                    <span>📎 Has file</span>
+                {% endif %}
+            </div>
+            
+            <a href="{{ url_for('main.challenge_detail', id=challenge.id) }}" 
+               class="block text-center bg-primary-600 hover:bg-primary-700 text-white py-2 px-4 rounded font-medium transition-colors">
+                {% if challenge.solved_by_user %}
+                    View Details
+                {% else %}
+                    Solve Challenge
+                {% endif %}
+            </a>
+        </div>
+        {% endfor %}
+        
+        {% if not challenges %}
+        <div class="col-span-full text-center text-gray-400 py-12">
+            <p>No challenges available in this category yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+{% if not challenges_by_category %}
+<div class="text-center text-gray-400 py-12">
+    <h2 class="text-2xl font-bold mb-4">No Challenges Available</h2>
+    <p>Check back later for new challenges!</p>
+</div>
+{% endif %}
+{% endblock %}

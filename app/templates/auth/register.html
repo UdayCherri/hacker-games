@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-8">
+        <h2 class="text-2xl font-bold text-white text-center mb-8">Register</h2>
+        
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-6">
+                {{ form.username.label(class="block text-sm font-medium text-gray-300 mb-2") }}
+                {{ form.username(class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent") }}
+                {% for error in form.username.errors %}
+                    <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+                <p class="text-gray-500 text-xs mt-1">Choose a unique username (3-80 characters)</p>
+            </div>
+            
+            <div class="mb-6">
+                {{ form.password.label(class="block text-sm font-medium text-gray-300 mb-2") }}
+                {{ form.password(class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent") }}
+                {% for error in form.password.errors %}
+                    <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+                <p class="text-gray-500 text-xs mt-1">Minimum 6 characters</p>
+            </div>
+            
+            <div class="mb-6">
+                {{ form.password2.label(class="block text-sm font-medium text-gray-300 mb-2") }}
+                {{ form.password2(class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent") }}
+                {% for error in form.password2.errors %}
+                    <p class="text-red-400 text-sm mt-1">{{ error }}</p>
+                {% endfor %}
+            </div>
+            
+            <div class="mb-6">
+                {{ form.submit(class="w-full bg-primary-600 hover:bg-primary-700 text-white py-2 px-4 rounded-lg font-medium focus:outline-none focus:ring-2 focus:ring-primary-500") }}
+            </div>
+        </form>
+        
+        <div class="text-center">
+            <p class="text-gray-400">
+                Already have an account? 
+                <a href="{{ url_for('auth.login') }}" class="text-primary-400 hover:text-primary-300">Sign in here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-white mb-4">Admin Dashboard</h1>
+    <p class="text-gray-300">Manage your CTF competition</p>
+</div>
+
+<!-- Quick Stats -->
+<div class="grid md:grid-cols-5 gap-6 mb-8">
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-blue-400 mb-2">{{ stats.total_users }}</div>
+        <div class="text-gray-400">Total Users</div>
+    </div>
+    
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-green-400 mb-2">{{ stats.total_challenges }}</div>
+        <div class="text-gray-400">Total Challenges</div>
+    </div>
+    
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-yellow-400 mb-2">{{ stats.active_challenges }}</div>
+        <div class="text-gray-400">Active Challenges</div>
+    </div>
+    
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-purple-400 mb-2">{{ stats.total_submissions }}</div>
+        <div class="text-gray-400">Total Submissions</div>
+    </div>
+    
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+        <div class="text-3xl font-bold text-red-400 mb-2">{{ stats.correct_submissions }}</div>
+        <div class="text-gray-400">Correct Submissions</div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <a href="{{ url_for('admin.new_challenge') }}" class="bg-primary-600 hover:bg-primary-700 text-white p-6 rounded-lg text-center block transition-colors">
+        <div class="text-2xl mb-2">➕</div>
+        <div class="font-medium">New Challenge</div>
+    </a>
+    
+    <a href="{{ url_for('admin.challenges') }}" class="bg-gray-700 hover:bg-gray-600 text-white p-6 rounded-lg text-center block transition-colors">
+        <div class="text-2xl mb-2">🎯</div>
+        <div class="font-medium">Manage Challenges</div>
+    </a>
+    
+    <a href="{{ url_for('admin.users') }}" class="bg-gray-700 hover:bg-gray-600 text-white p-6 rounded-lg text-center block transition-colors">
+        <div class="text-2xl mb-2">👥</div>
+        <div class="font-medium">Manage Users</div>
+    </a>
+    
+    <a href="{{ url_for('admin.submissions') }}" class="bg-gray-700 hover:bg-gray-600 text-white p-6 rounded-lg text-center block transition-colors">
+        <div class="text-2xl mb-2">📝</div>
+        <div class="font-medium">View Submissions</div>
+    </a>
+</div>
+
+<!-- Recent Submissions -->
+<div class="bg-gray-800 border border-gray-700 rounded-lg p-6">
+    <h2 class="text-xl font-bold text-white mb-4">Recent Submissions</h2>
+    
+    {% if recent_submissions %}
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="border-b border-gray-700">
+                <tr>
+                    <th class="text-left py-2 text-gray-300">User</th>
+                    <th class="text-left py-2 text-gray-300">Challenge</th>
+                    <th class="text-left py-2 text-gray-300">Flag</th>
+                    <th class="text-center py-2 text-gray-300">Status</th>
+                    <th class="text-center py-2 text-gray-300">Points</th>
+                    <th class="text-center py-2 text-gray-300">Time</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-700">
+                {% for submission in recent_submissions %}
+                <tr>
+                    <td class="py-2 text-white">{{ submission.user.username }}</td>
+                    <td class="py-2 text-gray-300">{{ submission.challenge.name }}</td>
+                    <td class="py-2 text-gray-400 font-mono text-sm">{{ submission.submitted_flag[:30] }}{% if submission.submitted_flag|length > 30 %}...{% endif %}</td>
+                    <td class="py-2 text-center">
+                        {% if submission.is_correct %}
+                            <span class="bg-green-600 text-white px-2 py-1 rounded text-xs">✓ Correct</span>
+                        {% else %}
+                            <span class="bg-red-600 text-white px-2 py-1 rounded text-xs">✗ Wrong</span>
+                        {% endif %}
+                    </td>
+                    <td class="py-2 text-center {% if submission.points_awarded > 0 %}text-green-400{% else %}text-red-400{% endif %}">
+                        {% if submission.points_awarded > 0 %}+{% endif %}{{ submission.points_awarded }}
+                    </td>
+                    <td class="py-2 text-center text-gray-400 text-sm">{{ submission.submitted_at.strftime('%m/%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-gray-400 text-center py-8">No submissions yet</p>
+    {% endif %}
+</div>
+{% endblock %}

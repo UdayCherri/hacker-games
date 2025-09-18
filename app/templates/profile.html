@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-white mb-4">👤 {{ current_user.username }}'s Profile</h1>
+        <p class="text-gray-300">Your CTF competition statistics and achievements</p>
+    </div>
+
+    <!-- User Stats -->
+    <div class="grid md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+            <div class="text-3xl font-bold text-primary-400 mb-2">{{ stats.current_score }}</div>
+            <div class="text-gray-400">Total Score</div>
+        </div>
+        
+        <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+            <div class="text-3xl font-bold text-green-400 mb-2">{{ stats.solved_challenges }}</div>
+            <div class="text-gray-400">Challenges Solved</div>
+        </div>
+        
+        <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+            <div class="text-3xl font-bold text-blue-400 mb-2">{{ stats.total_submissions }}</div>
+            <div class="text-gray-400">Total Submissions</div>
+        </div>
+        
+        <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 text-center">
+            <div class="text-3xl font-bold text-yellow-400 mb-2">
+                {% if stats.total_submissions > 0 %}
+                    {{ "%.1f"|format((stats.correct_submissions / stats.total_submissions * 100)) }}%
+                {% else %}
+                    0%
+                {% endif %}
+            </div>
+            <div class="text-gray-400">Success Rate</div>
+        </div>
+    </div>
+
+    <!-- Solved Challenges -->
+    {% if solved_challenges %}
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-8">
+        <h2 class="text-2xl font-bold text-white mb-6">🏆 Solved Challenges</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {% for challenge in solved_challenges %}
+            <div class="bg-gray-700 border border-gray-600 rounded-lg p-4">
+                <div class="flex justify-between items-start mb-2">
+                    <h3 class="font-semibold text-white">{{ challenge.name }}</h3>
+                    <span class="bg-green-600 text-white px-2 py-1 rounded text-xs">✓</span>
+                </div>
+                <div class="text-sm text-gray-400 mb-2">{{ challenge.category.name }}</div>
+                <div class="text-primary-400 font-medium">{{ challenge.current_points }} points</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Account Information -->
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6">
+        <h2 class="text-2xl font-bold text-white mb-6">📋 Account Information</h2>
+        <div class="space-y-4">
+            <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                <span class="text-gray-300">Username</span>
+                <span class="text-white font-medium">{{ current_user.username }}</span>
+            </div>
+            
+            <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                <span class="text-gray-300">Member Since</span>
+                <span class="text-white">{{ current_user.created_at.strftime('%B %d, %Y') }}</span>
+            </div>
+            
+            <div class="flex justify-between items-center py-3 border-b border-gray-700">
+                <span class="text-gray-300">Last Submission</span>
+                <span class="text-white">
+                    {% if current_user.last_submission %}
+                        {{ current_user.last_submission.strftime('%B %d, %Y at %H:%M') }}
+                    {% else %}
+                        Never
+                    {% endif %}
+                </span>
+            </div>
+            
+            {% if current_user.is_admin %}
+            <div class="flex justify-between items-center py-3">
+                <span class="text-gray-300">Account Type</span>
+                <span class="bg-red-600 text-white px-3 py-1 rounded text-sm">Administrator</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mt-8 text-center space-x-4">
+        <a href="{{ url_for('main.challenges') }}" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium inline-block">
+            Browse Challenges
+        </a>
+        <a href="{{ url_for('main.leaderboard') }}" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium inline-block">
+            View Leaderboard
+        </a>
+    </div>
+</div>
+{% endblock %}

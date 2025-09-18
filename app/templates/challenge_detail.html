@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <!-- Challenge Header -->
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <h1 class="text-3xl font-bold text-white mb-2">{{ challenge.name }}</h1>
+                <div class="flex items-center space-x-4 text-sm text-gray-400">
+                    <span class="bg-primary-600 text-white px-2 py-1 rounded">{{ challenge.category.name }}</span>
+                    <span>{{ challenge.current_points }} points</span>
+                    <span>{{ challenge.solve_count }} solves</span>
+                    {% if challenge.author %}
+                        <span>by {{ challenge.author }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% if solved %}
+                <span class="bg-green-600 text-white px-4 py-2 rounded-lg font-medium">✓ Solved</span>
+            {% endif %}
+        </div>
+        
+        <div class="prose prose-invert max-w-none">
+            <p class="text-gray-300">{{ challenge.description | safe }}</p>
+        </div>
+        
+        {% if challenge.file_path %}
+        <div class="mt-4">
+            <a href="{{ url_for('static', filename='uploads/' + challenge.file_path) }}" 
+               class="inline-flex items-center bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded border border-gray-600 transition-colors">
+                📎 Download File
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Flag Submission -->
+    {% if not solved %}
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+        <h2 class="text-xl font-bold text-white mb-4">Submit Flag</h2>
+        <form method="POST" action="{{ url_for('main.submit_flag', challenge_id=challenge.id) }}">
+            {{ form.hidden_tag() }}
+            <div class="flex space-x-4">
+                {{ form.flag(class="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent", placeholder="THT{your_flag_here}") }}
+                {{ form.submit(class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-2 rounded-lg font-medium transition-colors") }}
+            </div>
+            {% for error in form.flag.errors %}
+                <p class="text-red-400 text-sm mt-2">{{ error }}</p>
+            {% endfor %}
+        </form>
+        <p class="text-gray-500 text-sm mt-2">
+            Flags follow the format: THT{example_flag}
+        </p>
+    </div>
+    {% endif %}
+    
+    <!-- Hints -->
+    {% if challenge.hints %}
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6 mb-6">
+        <h2 class="text-xl font-bold text-white mb-4">💡 Hints</h2>
+        {% for hint in challenge.hints.split('\n') %}
+            {% if hint.strip() %}
+            <div class="mb-3 p-3 bg-gray-700 border border-gray-600 rounded">
+                <p class="text-gray-300">{{ hint.strip() }}</p>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <!-- Your Submissions -->
+    {% if submissions %}
+    <div class="bg-gray-800 border border-gray-700 rounded-lg p-6">
+        <h2 class="text-xl font-bold text-white mb-4">Your Submissions</h2>
+        <div class="space-y-3">
+            {% for submission in submissions %}
+            <div class="flex justify-between items-center p-3 bg-gray-700 border border-gray-600 rounded">
+                <div class="flex-1">
+                    <code class="text-gray-300">{{ submission.submitted_flag }}</code>
+                </div>
+                <div class="flex items-center space-x-4">
+                    {% if submission.is_correct %}
+                        <span class="text-green-400 font-medium">✓ Correct (+{{ submission.points_awarded }} pts)</span>
+                    {% else %}
+                        <span class="text-red-400 font-medium">✗ Wrong ({{ submission.points_awarded }} pts)</span>
+                    {% endif %}
+                    <span class="text-gray-500 text-sm">{{ submission.submitted_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="mt-6 text-center">
+        <a href="{{ url_for('main.challenges') }}" class="text-primary-400 hover:text-primary-300">
+            ← Back to Challenges
+        </a>
+    </div>
+</div>
+{% endblock %}
