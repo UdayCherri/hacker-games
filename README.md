@@ -5,6 +5,7 @@ A complete web-based Capture The Flag (CTF) platform built with Flask, featuring
 ## Features
 
 ### Core Functionality
+
 - **User Management**: Registration, login, logout with secure password hashing
 - **Challenge System**: Multi-category challenges (Web, Crypto, Reverse, Pwn, Forensics, Misc)
 - **Dynamic Scoring**: Points decrease as more players solve challenges
@@ -13,6 +14,7 @@ A complete web-based Capture The Flag (CTF) platform built with Flask, featuring
 - **Admin Panel**: Complete challenge and user management
 
 ### Security Features
+
 - **CSRF Protection**: All forms protected against CSRF attacks
 - **Input Sanitization**: XSS prevention and safe file uploads
 - **Rate Limiting**: Nginx-based request limiting
@@ -20,48 +22,99 @@ A complete web-based Capture The Flag (CTF) platform built with Flask, featuring
 - **Password Security**: bcrypt hashing with secure defaults
 
 ### Technical Stack
+
 - **Backend**: Python Flask with SQLAlchemy
 - **Database**: PostgreSQL with Redis caching
 - **Frontend**: TailwindCSS with responsive design
-- **Deployment**: Docker Compose with Nginx reverse proxy
+- **Deployment**: Railway.app (recommended) or Docker Compose with Nginx
 
 ## Quick Start
 
 ### Prerequisites
+
 - Docker and Docker Compose
 - Git
 
 ### Installation
 
 1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd CTF-Platform
 ```
 
 2. **Configure environment variables**
+
 ```bash
 cp .env.example .env
 # Edit .env with your settings
 ```
 
 3. **Start the platform**
+
 ```bash
 docker-compose up -d
 ```
 
 4. **Access the platform**
+
 - Web interface: http://localhost
 - Admin login: username `admin`, password `admin123`
+
+## Deployment
+
+This platform can be deployed on **Railway.app** (recommended) or using Docker.
+
+### Quick Deploy on Railway.app ⚡
+
+Railway.app offers the easiest deployment with automatic HTTPS, PostgreSQL database, and scaling:
+
+**Windows:**
+
+```bash
+./deploy-railway.bat
+```
+
+**Linux/Mac:**
+
+```bash
+chmod +x deploy-railway.sh
+./deploy-railway.sh
+```
+
+**Manual Railway Deployment:**
+
+1. Install Railway CLI: `npm install -g @railway/cli`
+2. Login: `railway login`
+3. Create project: `railway new --name hackertrouoe-ctf`
+4. Add database: `railway add postgresql`
+5. Deploy: `railway up`
+
+### Docker Deployment (Self-hosted)
+
+For self-hosting with Docker:
+
+1. Clone the repository
+2. Copy `.env.example` to `.env` and configure your settings
+3. Run: `docker-compose up -d`
+4. Access the platform at `http://localhost`
+
+### Deployment Documentation
+
+- **Railway.app**: See `RAILWAY_DEPLOYMENT.md` for comprehensive Railway deployment guide
+- **Docker/VPS**: See `DEPLOYMENT.md` for Docker and VPS deployment options
 
 ### First Steps
 
 1. **Change admin password** (Important!)
+
    - Login with admin/admin123
    - Go to Admin Panel > Users > Edit admin user
    - Change password immediately
 
 2. **Create challenge categories**
+
    - Admin Panel > Categories > New Category
    - Default categories are pre-created
 
@@ -120,6 +173,7 @@ POINTS_DECAY_RATE=5
 ### Dynamic Scoring
 
 Points are calculated using the formula:
+
 ```
 score = max(50, base_points - (solves × 5))
 ```
@@ -133,6 +187,7 @@ score = max(50, base_points - (solves × 5))
 All flags must follow the format: `THT{content}`
 
 Examples:
+
 - `THT{simple_flag}`
 - `THT{c0mpl3x_fl4g_w1th_numb3rs}`
 - `THT{flags-can-have-special-chars!}`
@@ -140,11 +195,13 @@ Examples:
 ## API Endpoints
 
 ### Public Endpoints
+
 - `GET /api/leaderboard` - Get leaderboard data
 - `GET /api/challenges` - Get challenges list (requires login)
 - `GET /api/challenge/<id>` - Get challenge details (requires login)
 
 ### User Endpoints
+
 - `GET /api/user/stats` - Get current user statistics (requires login)
 
 ## Security Considerations
@@ -152,15 +209,18 @@ Examples:
 ### Production Deployment
 
 1. **Change default credentials**
+
    - Admin password
    - Database passwords
    - Secret keys
 
 2. **Enable SSL/HTTPS**
+
    - Add SSL certificates to `nginx/ssl/`
    - Uncomment HTTPS configuration in `nginx.conf`
 
 3. **Environment security**
+
    - Use strong random secret keys
    - Secure database access
    - Regular security updates
@@ -181,11 +241,13 @@ Examples:
 ### Common Issues
 
 1. **Database connection errors**
+
    ```bash
    docker-compose logs db
    ```
 
 2. **Web application not starting**
+
    ```bash
    docker-compose logs web
    ```
@@ -206,11 +268,13 @@ docker-compose up -d
 ### Backup and Restore
 
 **Backup:**
+
 ```bash
 docker exec ctf_db pg_dump -U ctf_user ctf_db > backup.sql
 ```
 
 **Restore:**
+
 ```bash
 docker exec -i ctf_db psql -U ctf_user ctf_db < backup.sql
 ```
@@ -220,17 +284,20 @@ docker exec -i ctf_db psql -U ctf_user ctf_db < backup.sql
 ### Local Development
 
 1. **Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
 2. **Set up database**
+
 ```bash
 createdb ctf_dev
 export DATABASE_URL=postgresql://user:pass@localhost/ctf_dev
 ```
 
 3. **Run application**
+
 ```bash
 python run.py
 ```
@@ -273,6 +340,7 @@ This project is open source and available under the MIT License.
 ## Support
 
 For issues and questions:
+
 1. Check the troubleshooting section
 2. Review logs with `docker-compose logs`
 3. Create an issue on the repository

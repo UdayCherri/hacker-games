@@ -14,6 +14,15 @@ def index():
     announcements = []  # We'll implement announcements later
     return render_template('index.html', title='Home', announcements=announcements)
 
+@bp.route('/health')
+def health_check():
+    """Health check endpoint for deployment platforms."""
+    return jsonify({
+        'status': 'healthy',
+        'platform': 'HackerTroupe CTF',
+        'version': '1.0.0'
+    }), 200
+
 @bp.route('/challenges')
 @login_required
 def challenges():

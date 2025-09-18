@@ -19,7 +19,7 @@ This is the easiest way to get started quickly.
 1. **Login to DigitalOcean**
 2. **Create → Droplets**
 3. **Choose Image**: Marketplace → Docker on Ubuntu
-4. **Choose Plan**: 
+4. **Choose Plan**:
    - **Basic**: $12/month (2GB RAM, 1 vCPU) - Good for small teams
    - **Regular**: $24/month (4GB RAM, 2 vCPUs) - Recommended for active CTFs
 5. **Choose Region**: Select closest to your participants
@@ -189,6 +189,7 @@ nano /etc/ssh/sshd_config
 ```
 
 Update these settings:
+
 ```
 PermitRootLogin no
 PasswordAuthentication no
@@ -289,6 +290,7 @@ docker-compose up -d
 ### 1. Increase Server Resources
 
 If you need more performance:
+
 1. **Resize Droplet**: DigitalOcean → Droplets → Resize
 2. **Add Load Balancer**: For multiple servers
 3. **Add Managed Database**: For better database performance
@@ -314,22 +316,26 @@ For large CTFs, consider DigitalOcean Managed Databases:
 ### Common Issues
 
 1. **Container won't start**
+
 ```bash
 docker-compose logs web
 ```
 
 2. **Database connection issues**
+
 ```bash
 docker-compose logs db
 ```
 
 3. **Out of disk space**
+
 ```bash
 df -h
 docker system prune -a
 ```
 
 4. **Memory issues**
+
 ```bash
 free -m
 htop
@@ -381,6 +387,7 @@ du -sh /var/lib/docker/
 ---
 
 **Next Steps:**
+
 1. Create your DigitalOcean account
 2. Follow Option 1 for quick deployment
 3. Configure your domain and SSL
